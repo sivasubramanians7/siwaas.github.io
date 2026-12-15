@@ -1,0 +1,97 @@
+name: AI Daily Brief
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 5 * * *"
+    - cron: "15 5 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [publish, research, report]
+        default: publish
+concurrency:
+  group: daily-brief
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --omit=dev --ignore-scripts
+      - if: github.event.schedule == '0 5 * * *' || inputs.mode == 'research'
+        run: |
+          if [ -n "$OPENAI_API_KEY" ]; then node news.js; else echo "::warning::Research key missing. Keeping existing edition."; fi
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MODEL: ${{ vars.MODEL }}
+      - if: github.event.schedule == '15 5 * * *' || inputs.mode == 'report'
+        run: |
+          if [ -n "$GOOGLE_SERVICE_ACCOUNT_JSON" ] && [ -n "$GA4_PROPERTY_ID" ] && [ -n "$RESEND_API_KEY" ] && [ -n "$EMAIL_FROM" ] && [ -n "$REPORT_EMAIL" ]; then
+            node report.js
+          else
+            echo "::warning::Analytics or email settings missing. Skipping report."
+          fi
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          REPORT_EMAIL: ${{ secrets.REPORT_EMAIL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      - run: npm test && npm run build
+        env:
+          GA_ID: ${{ vars.GA_ID }}
+          SITE_URL: ${{ vars.SITE_URL }}
+      - run: |
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add editions
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish daily AI briefing"
+            git push
+          fi
+          ls editions | sort | tail -1 > dist/version.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/deploy-pages@v4
+        id: pages
+      - run: |
+          expected=$(ls editions | sort | tail -1)
+          for i in 1 2 3 4 5; do
+            if [ "$(curl -fsSL "${{ steps.pages.outputs.page_url }}version.txt?run=$GITHUB_RUN_ID")" = "$expected" ]; then exit 0; fi
+            sleep 15
+          done
+          exit 1
+  alert:
+    needs: [build, deploy]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: node report.js alert
+        env:
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          REPORT_EMAIL: ${{ secrets.REPORT_EMAIL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}

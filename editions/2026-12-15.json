@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-15",
+  "published": "2026-12-15T10:08:29.281Z",
+  "stories": [
+    {
+      "slug": "openai-skydive-mac",
+      "org": "OpenAI",
+      "category": "AI agents",
+      "time": "2026-12-14T18:00Z",
+      "title": "OpenAI’s Skydive lets you control your Mac by voice",
+      "summary": "ChatGPT can now click, type and move between Mac apps as you speak or type instructions. You can watch it work and change direction mid-task.",
+      "impact": "Mac users can delegate steps across several apps without setting up a shortcut for each one. Skydive sees the desktop while it works, so check what’s visible before starting.",
+      "access": "Rolling out in ChatGPT for macOS to Business Premium users worldwide and Pro users outside the EEA, UK and Switzerland. Windows support is planned.",
+      "links": [
+        "https://openai.com/index/meet-skydive/",
+        "https://openai.com/news/rss.xml"
+      ]
+    }
+  ],
+  "verdict": "Skydive takes the top spot because it lets people guide an AI agent across their everyday Mac apps while it works."
+}
