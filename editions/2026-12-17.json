@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-17",
+  "published": "2026-12-17T07:43:01Z",
+  "stories": [
+    {
+      "slug": "google-gemini-live-duplex-1",
+      "org": "Google DeepMind",
+      "category": "AI models",
+      "time": "2026-12-16T20:00Z",
+      "title": "Gemini Live Duplex 1 can listen and watch while it speaks",
+      "summary": "Google released two real-time audio and video models. Gemini Live Duplex 1 keeps listening and watching a camera or shared screen as it speaks, while Gemini Live 1 upgrades the voice model used for production agents and the Gemini mobile app.",
+      "impact": "Developers can build voice assistants that respond to interruptions and changes on screen without requiring the user to wait for the model to finish speaking.",
+      "access": "Both models are available in Google AI Studio and via the Live Interactions API. Gemini Live 1 is rolling out in the Gemini mobile app. Duplex 1 is primarily optimized for English.",
+      "links": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "https://www.digitbin.com/gemini-live-1-duplex-1-launch/"
+      ]
+    }
+  ],
+  "verdict": "Gemini Live Duplex 1 leads because simultaneous listening, watching and speaking changes how people can interact with voice agents."
+}
