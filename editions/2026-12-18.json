@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-18",
+  "published": "2026-12-18T09:19:21Z",
+  "stories": [
+    {
+      "slug": "mistral-5-nano-flash",
+      "org": "Mistral AI and NVIDIA",
+      "category": "AI models",
+      "time": "2026-12-17T18:26Z",
+      "title": "Mistral previews two open-weight Mistral 5 models",
+      "summary": "Mistral released Nano and Flash previews, developed with NVIDIA and the Nemotron Coalition. Nano activates 7 billion parameters per token, while Flash activates 24 billion.",
+      "impact": "Teams building agents can compare two models with different compute and cost requirements and choose between hosting the weights or calling a managed API.",
+      "access": "Both are available as preview weights and via Mistral API. Per million tokens, Nano costs $0.105 input and $0.30 output, and Flash costs $0.21 input and $0.60 output.",
+      "links": [
+        "https://mistral.ai/news/mistral-5/",
+        "https://newaimodels.org/releases/2026-12"
+      ]
+    },
+    {
+      "slug": "inkling-interaction-preview",
+      "org": "Thinking Machines Lab",
+      "category": "AI agents",
+      "time": "2026-12-17T19:46Z",
+      "title": "Inkling Interaction opens a public preview for real-time AI collaboration",
+      "summary": "Inkling Interaction follows speech and video continuously while it responds. It can hand off longer work to a separate model and keep the conversation going while that work runs.",
+      "impact": "Developers can see how a real-time interface handles interruptions and background work in the same session.",
+      "access": "The free playground requires a verified payment method and is open to US users aged 18 or older. API access is limited to design partners, with a waitlist for other developers.",
+      "links": [
+        "https://thinkingmachines.ai/news/inkling-interaction/",
+        "https://newaimodels.org/releases/2026-12"
+      ]
+    },
+    {
+      "slug": "anthropic-claude-quick-write-voice",
+      "org": "Anthropic",
+      "category": "AI agents",
+      "time": "2026-12-17T18:00Z",
+      "title": "Claude adds cross-app dictation and tasks by voice",
+      "summary": "Anthropic began rolling out Quick Write, which lets users dictate text or ask Claude to draft it at the cursor in other desktop apps. Claude also added mobile live translation and can keep talking with users while it works on a spoken request.",
+      "impact": "People who work across email, documents and other apps can dictate into their current window or hand off work without interrupting a voice conversation.",
+      "access": "Quick Write is rolling out in beta to Free, Pro, Max and Ultra on macOS, Windows and Linux (X11). Mobile live translation is in beta for Pro, Max and Ultra.",
+      "links": [
+        "https://claude.com/resources/articles/talk-instead-of-type",
+        "https://tech.yahoo.com/ai/claude/articles/claude-now-let-trigger-tasks-180008216.html"
+      ]
+    },
+    {
+      "slug": "meta-muse-realtime-voice-api",
+      "org": "Meta",
+      "category": "Developer tools",
+      "time": "2026-12-17T18:11Z",
+      "title": "Meta opens Muse Realtime Voice to developers",
+      "summary": "Meta made the speech-to-speech model behind its Muse assistant available through its API. It can handle a live conversation while delegating tool calls and other work to an existing agent.",
+      "impact": "Teams can add a voice interface while keeping the agent, tools and policies they already use.",
+      "access": "Available through the Meta Model API at $0.02 per session minute, with delegated reasoning billed separately. Meta lists 11 languages.",
+      "links": [
+        "https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice",
+        "https://newaimodels.org/releases/2026-12"
+      ]
+    },
+    {
+      "slug": "general-reasoning-relic-y2k-20b",
+      "org": "General Reasoning",
+      "category": "Research",
+      "time": "2026-12-17T15:29Z",
+      "title": "Relic-Y2K gives researchers a model with a 1999 knowledge cutoff",
+      "summary": "General Reasoning released a 20-billion-parameter chat model trained on material from before January 2000. The cutoff lets researchers ask questions from a historical starting point and compare the answers with what happened later.",
+      "impact": "Researchers can use known outcomes to evaluate forecasting and hindsight in AI systems.",
+      "access": "Open weights and a public ChatY2K demo are available. The GR API costs $0.10 per million input tokens and $0.30 per million output tokens.",
+      "links": [
+        "https://www.gr.inc/releases/relic",
+        "https://newaimodels.org/releases/2026-12"
+      ]
+    }
+  ],
+  "verdict": "Mistral 5 Flash and Nano take the top spot because their open weights and affordable API give teams practical options for deploying agents at different compute budgets."
+}
