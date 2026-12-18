@@ -5,6 +5,9 @@ on:
   schedule:
     - cron: "0 5 * * *"
     - cron: "15 5 * * *"
+    - cron: "37 6 * * *"
+    - cron: "37 9 * * *"
+    - cron: "37 13 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -26,9 +29,8 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --omit=dev --ignore-scripts
-      - if: github.event.schedule == '0 5 * * *' || inputs.mode == 'research'
-        run: |
-          if [ -n "$OPENAI_API_KEY" ]; then node news.js; else echo "::warning::Research key missing. Keeping existing edition."; fi
+      - if: (github.event_name == 'schedule' && github.event.schedule != '15 5 * * *') || inputs.mode == 'research'
+        run: node news.js
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           MODEL: ${{ vars.MODEL }}
